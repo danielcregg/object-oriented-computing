@@ -27,8 +27,8 @@ file → *Open Preview*.
 | 7 | Encapsulation | [lecture](week07/encapsulation-lecture.md) | [lab](week07/encapsulation_lab/README.md) |
 | 8 | **MCQ 2** · held during lab slot | [details](week08/README.md) · [brief](../mcq/README.md) | — |
 | 9 | Inheritance | [lecture](week09/inheritance-lecture.md) | [lab](week09/inheritance_lab/README.md) |
-| **➡️ 10** | Polymorphism | [lecture](week10/polymorphism-lecture.md) | [lab](week10/polymorphism_lab/README.md) |
-| 11 | Abstraction | [lecture](week11/abstraction-lecture.md) | [lab](week11/abstraction_lab/README.md) |
+| 10 | Polymorphism | [lecture](week10/polymorphism-lecture.md) | [lab](week10/polymorphism_lab/README.md) |
+| **➡️ 11** | Abstraction | [lecture](week11/abstraction-lecture.md) | [lab](week11/abstraction_lab/README.md) |
 | 12 | **MCQ 3** · held during lab slot | [details](week12/README.md) · [brief](../mcq/README.md) | — |
 <!-- schedule-table:end -->
 

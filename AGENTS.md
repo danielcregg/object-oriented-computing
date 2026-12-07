@@ -256,10 +256,15 @@ instructions, scripts, workflows and the practice bank alone.
   and speaker-note comments in a deck ship inside the rendered HTML where
   anyone can read them. Assessment material — real question banks, answer
   keys, anything that would spoil an MCQ — never enters this repo at all.
-- `mcq/README.md` — the MCQ brief students read before each MCQ: the
-  rules (ATU wording kept verbatim under "Rules and regulations") and the
-  format. One page for all three MCQs; rendered to `/mcq/` and linked from
-  the site index, the three MCQ week READMEs and the Moodle course.
+- `mcq/README.md` — the MCQ brief students read before each MCQ. The most
+  important information comes first: six key facts (time, questions, no
+  going back, start time, closed book, one attempt) in a list inside
+  `<div class="facts" markdown="1">`, which the site draws as cards and
+  GitHub shows as a plain list. Then how coding questions are marked (it
+  must match the real questions' penalty regime, `0, 25, 50, 75, 100`),
+  the conduct rules, how to prepare, and the closing ATU statement. One
+  page for all three MCQs; rendered to `/mcq/` and linked from the site
+  index, the three MCQ week READMEs and the Moodle course.
 - `practice/` — the MCQ practice web app (`index.html`, self-contained
   vanilla JS) + its question bank (`bank/<topic>.json`, one per topic,
   including `introduction`). Bank questions are PRACTICE questions authored

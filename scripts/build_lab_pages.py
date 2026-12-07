@@ -15,7 +15,8 @@ with the token palette copied from themes/ooc.css, so lab code looks
 exactly like deck code. ```text fences (Expected output) stay flat.
 mcq/README.md (the MCQ brief students read before each MCQ) is rendered
 the same way to OUTPUT_DIR/mcq/index.html, minus the copy banner: it is
-a page to read, not a lab to do.
+a page to read, not a lab to do. Its key facts, the list inside
+<div class="facts">, are drawn there as a grid of cards.
 Labs with an `interactive/<labUrl folder>/lab.json` also get the interactive
 layer: a step-through animation of each section example it names and of every
 DIY task, a puzzle per section, and the journey (a progress map at the top).
@@ -145,6 +146,21 @@ STYLE = """<style>
     .open { padding: 10px 20px; font-size: 15px; }
   }
 </style>"""
+
+
+# The brief's key facts, one card each. GitHub and VS Code ignore the class
+# and show the same facts as a plain list.
+BRIEF_STYLE = """<style>
+  .facts ul { list-style: none; padding: 0; margin: 18px 0 8px; display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .facts li { background: #FFFFFF; border: 1px solid var(--rule);
+              border-top: 4px solid var(--orange); border-radius: 10px;
+              padding: 14px 16px; font-size: 15.5px; line-height: 1.5; color: var(--slate); }
+  .facts li p { margin: 0; }
+  .facts li strong { display: block; font-family: var(--mono); font-size: 20px;
+                     color: var(--ink); margin-bottom: 4px; }
+</style>
+"""
 
 
 def gh_slugify(text: str) -> str:
@@ -280,12 +296,18 @@ def render_brief(out_dir: Path) -> None:
         extensions=["fenced_code", "tables", "md_in_html", "toc"],
         extension_configs={"toc": {"slugify": lambda v, s: gh_slugify(v)}})
     body = md.convert(preprocess(text))
+    # A card's bold label sits on a line of its own, so the full stop that
+    # ends it in the Markdown ("**60 minutes.** The MCQ ...") goes.
+    body = re.sub(r'<div class="facts">.*?</div>',
+                  lambda m: re.sub(r"<strong>([^<]+?)\.</strong>", r"<strong>\1</strong>",
+                                   m.group(0)),
+                  body, flags=re.DOTALL)
     kicker = '<a href="../">object-oriented computing</a> · assessment'
     dest = out_dir / "mcq"
     dest.mkdir(parents=True, exist_ok=True)
     (dest / "index.html").write_text(
         page(html.escape(heading.group(1).strip()) + " — Object-Oriented Computing",
-             kicker, body, False),
+             kicker, body, False, head_extra=BRIEF_STYLE),
         encoding="utf-8", newline="\n")
     print(f"wrote {dest / 'index.html'}")
 

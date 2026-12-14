@@ -42,7 +42,7 @@ editing rules live in
 ## Module schedule
 
 <!-- current-week:start -->
-> 🗓️ **This week: MCQ 3** — held during lab slot (week beginning 07 Dec 2026). Read the [MCQ brief](mcq/README.md) first.
+> 🗓️ **Semester finished** — no more lectures or labs this semester.
 <!-- current-week:end -->
 
 The schedule is defined once, in [`module/schedule.json`](module/schedule.json);
@@ -64,7 +64,7 @@ generated from it.
 | 9 | Inheritance | [lecture](lectures-and-labs/week09/inheritance-lecture.md) | [lab](lectures-and-labs/week09/inheritance_lab/README.md) |
 | 10 | Polymorphism | [lecture](lectures-and-labs/week10/polymorphism-lecture.md) | [lab](lectures-and-labs/week10/polymorphism_lab/README.md) |
 | 11 | Abstraction | [lecture](lectures-and-labs/week11/abstraction-lecture.md) | [lab](lectures-and-labs/week11/abstraction_lab/README.md) |
-| **➡️ 12** | **MCQ 3** · held during lab slot | [details](lectures-and-labs/week12/README.md) · [brief](mcq/README.md) | — |
+| 12 | **MCQ 3** · held during lab slot | [details](lectures-and-labs/week12/README.md) · [brief](mcq/README.md) | — |
 <!-- schedule-table:end -->
 
 ## Lectures and labs
